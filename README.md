@@ -33,7 +33,7 @@ videos return 404.
 
 ## Build the Android app
 
-Install Flutter (3.29 or newer) and Android SDK, then set the backend URL when
+Install Flutter 3.38.5 and Android SDK, then set the backend URL when
 building. Use a publicly reachable HTTPS URL for a deployed backend. For a local
 emulator, expose the local backend through a secure development tunnel.
 
