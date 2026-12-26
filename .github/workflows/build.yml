@@ -24,6 +24,9 @@ jobs:
       - run: flutter build apk --release --dart-define="API_BASE_URL=$API_BASE_URL"
         env:
           API_BASE_URL: ${{ vars.API_BASE_URL || 'https://api.example.invalid' }}
+      - run: |
+          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          "$apksigner" verify --verbose build/app/outputs/flutter-apk/app-release.apk
       - uses: actions/upload-artifact@v4
         with:
           name: shorts-saver-apk
